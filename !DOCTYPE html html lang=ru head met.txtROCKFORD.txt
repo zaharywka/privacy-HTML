@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>RockFord RP — Minecraft RP сервер</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RockFord RP — Minecraft Roleplay сервер. Java 1.21.10, Bedrock 1.21.100. IP: rockford.gomc.fun. Сервер: ON.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' fill='%230b6623'/%3E%3Ctext x='50%25' y='54%25' font-size='32' text-anchor='middle' fill='%23fff' font-family='Verdana'%3ERF%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#0d1117;--text:#e6edf3;--muted:#9aa7b2;--card:#0f141a;--border:#2b3139;
+      --accent:#4caf50;--accent2:#00c853;--warn:#ffb300;--danger:#ff5252;--link:#60a5fa;
+      --maxw:1100px;--radius:16px;--shadow:0 10px 30px rgba(0,0,0,.35);
+      --mc1:#0b6623;--mc2:#1c9b3b;--mc3:#7cfc00;--mc4:#8b5a2b;--mc5:#2f2f2f;
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#f6f8fa;--text:#1f2328;--muted:#57606a;--card:#ffffff;--border:#d0d7de;--shadow:0 10px 30px rgba(31,35,40,.1);}
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans";}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1,h2,h3{margin:.2rem 0 .6rem;line-height:1.2}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:20px}
+    /* Хедер с пиксельным бэкграундом */
+    .hero{
+      border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+      background:
+        linear-gradient(180deg,rgba(12,18,24,.7),rgba(12,18,24,.9)),
+        repeating-linear-gradient(45deg,var(--mc5) 0 6px,#000 6px 12px),
+        radial-gradient(1200px 400px at 10% -20%,var(--mc1),transparent 60%),
+        radial-gradient(900px 350px at 90% -10%,var(--mc2),transparent 55%);
+    }
+    .hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;padding:18px}
+    @media (max-width:900px){.hero-inner{grid-template-columns:1fr}}
+    .logo{
+      display:flex;align-items:center;gap:14px;
+    }
+    .logo-mark{
+      width:64px;height:64px;border-radius:12px;
+      background:
+        conic-gradient(from 180deg at 50% 50%,var(--mc1),var(--mc2),var(--mc3),var(--mc1));
+      border:3px solid rgba(255,255,255,.2);
+      box-shadow:0 6px 18px rgba(0,0,0,.4), inset 0 0 0 2px rgba(0,0,0,.3);
+    }
+    .logo-text{
+      font-weight:800;font-size:1.7rem;letter-spacing:.4px;text-shadow:0 2px 0 rgba(0,0,0,.35);
+    }
+    .tag{
+      display:inline-block;margin-top:6px;
+      font-size:.85rem;background:rgba(76,175,80,.2);color:#c8facc;border:1px solid rgba(76,175,80,.35);
+      padding:.25rem .55rem;border-radius:999px
+    }
+    .hero-card{
+      background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:12px;padding:12px
+    }
+    .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+    .p{margin:.4rem 0}
+    .status{
+      display:inline-flex;align-items:center;gap:8px;padding:.35rem .6rem;border-radius:10px;
+      background:rgba(0,200,83,.18);border:1px solid rgba(0,200,83,.35);font-weight:600;color:#b7ffd8
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+    /* Основной контент */
+    .card{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:16px;margin-top:16px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .panel{border:1px dashed var(--border);border-radius:12px;padding:12px;background:rgba(255,255,255,.03)}
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;padding:.08rem .35rem;border:1px solid var(--border);border-radius:6px;background:rgba(255,255,255,.06)}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin:.5rem 0}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:.55rem .9rem;border-radius:10px;font-weight:700;border:1px solid var(--border);
+      background:linear-gradient(180deg,rgba(124,252,0,.35),rgba(11,102,35,.35));color:#eaffea
+    }
+    .btn:hover{filter:brightness(1.05);text-decoration:none}
+    .ip-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .ip{font-weight:700}
+    .copy{padding:.45rem .75rem;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.08);cursor:pointer}
+    .copy:hover{background:rgba(255,255,255,.12)}
+    .note{font-size:.95rem;color:var(--muted)}
+    .footer{margin:20px auto 10px;max-width:var(--maxw);padding:14px;color:var(--muted);border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+  <header class="wrap hero">
+    <div class="hero-inner">
+      <div>
+        <div class="logo">
+          <div class="logo-mark" aria-hidden="true"></div>
+          <div>
+            <div class="logo-text">RockFord RP</div>
+            <div class="tag">Minecraft Roleplay сервер</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h1 style="margin-top:.2rem">Добро пожаловать на RockFord RP</h1>
+          <p class="p">Войди в атмосферу ролевой игры: экономика, фракции, события и мир, созданный игроками. Мы поддерживаем Java и Bedrock — играйте как вам удобно.</p>
+          <div class="stat">
+            <div class="panel">
+              <h3>Версии</h3>
+              <p class="p"><strong>Java Edition:</strong> 1.21.10</p>
+              <p class="p"><strong>Bedrock:</strong> 1.21.100</p>
+            </div>
+            <div class="panel">
+              <h3>Статус сервера</h3>
+              <div class="status"><span class="dot"></span> Сервер: ON</div>
+              <p class="note" style="margin-top:.5rem">Если не удаётся подключиться — проверьте версию клиента и перезапустите игру.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Быстрое подключение</h3>
+        <div class="ip-box">
+          <span class="ip">IP: <span id="ip">rockford.gomc.fun</span></span>
+          <button class="copy" id="copyBtn" aria-label="Скопировать IP">Скопировать</button>
+        </div>
+        <div class="btns" style="margin-top:.6rem">
+          <a class="btn" href="#java">Подключиться — Java</a>
+          <a class="btn" href="#bedrock">Подключиться — Bedrock</a>
+        </div>
+        <p class="note">Совет: добавьте сервер в избранное, чтобы быстро возвращаться на RockFord RP.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="java" class="card">
+      <h2>Инструкция для Java Edition (1.21.10)</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>Шаги</h3>
+          <ol>
+            <li><span class="kbd">Запустите Minecraft Java 1.21.10</span></li>
+            <li><span class="kbd">Многопользовательская игра (Multiplayer)</span> → <span class="kbd">Добавить сервер</span></li>
+            <li><strong>Название сервера:</strong> RockFord RP</li>
+            <li><strong>Адрес сервера (IP):</strong> <span class="kbd">rockford.gomc.fun</span></li>
+            <li>Сохраните и подключайтесь.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Совместимость</h3>
+          <ul>
+            <li><strong>Моды:</strong> только косметические, без влияния на баланс.</li>
+            <li><strong>Версия:</strong> строго 1.21.10 для стабильного подключения.</li>
+            <li><strong>Античит:</strong> соблюдайте правила сервера — баны без предупреждения.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bedrock" class="card">
+      <h2>Инструкция для Bedrock (1.21.100)</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>Шаги</h3>
+          <ol>
+            <li><span class="kbd">Откройте Minecraft Bedrock</span> (Windows, Xbox, PlayStation, мобильные).</li>
+            <li><span class="kbd">Играть</span> → <span class="kbd">Серверы</span> → <span class="kbd">Добавить</span></li>
+            <li><strong>Название:</strong> RockFord RP</li>
+            <li><strong>Адрес сервера:</strong> <span class="kbd">rockford.gomc.fun</span></li>
+            <li>Подтвердите и подключайтесь.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Подсказки</h3>
+          <ul>
+            <li><strong>Версия клиента:</strong> 1.21.100 — обновите игру при необходимости.</li>
+            <li><strong>NAT/Сеть:</strong> если не подключается, проверьте роутер/файрвол.</li>
+            <li><strong>Учётная запись:</strong> войдите в Microsoft/Xbox аккаунт для онлайна.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>О сервере</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>Геймплей</h3>
+          <ul>
+            <li><strong>Роль и профессии:</strong> полиция, медики, бизнес, СМИ и др.</li>
+            <li><strong>Экономика:</strong> торговля, квесты, зарплаты, недвижимость.</li>
+            <li><strong>События:</strong> сезонные ивенты, турниры, RP‑сценарии.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Правила</h3>
+          <ul>
+            <li><strong>Честная игра:</strong> без читов и баг‑юза.</li>
+            <li><strong>RP‑поведение:</strong> уважайте роли и лор сервера.</li>
+            <li><strong>Коммуникации:</strong> без токсичности и оскорблений.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Полный свод правил и заявка на фракции доступны на дискорд/форуме (добавим ссылки по готовности).</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© RockFord RP — Minecraft Roleplay сервер. IP: rockford.gomc.fun • Сервер: ON</div>
+    <div>Java 1.21.10 • Bedrock 1.21.100</div>
+  </footer>
+
+  <script>
+    // Копирование IP
+    document.getElementById('copyBtn')?.addEventListener('click', async () => {
+      const ip = document.getElementById('ip').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(ip);
+        const btn = document.getElementById('copyBtn');
+        const old = btn.textContent;
+        btn.textContent = 'Скопировано!';
+        btn.style.background = 'rgba(0,200,83,.28)';
+        setTimeout(()=>{btn.textContent = old; btn.style.background = 'rgba(255,255,255,.08)';}, 1200);
+      } catch(e) {
+        alert('Скопируйте вручную: ' + ip);
+      }
+    });
+  </script>
+</body>
+</html>
